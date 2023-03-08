@@ -1,6 +1,7 @@
 Welcome to the tec-FEMBOT wiki!
 
-## use the OpenAI GPT API and integrate it into a chatbot application, you can follow these steps:
+## OpenAI GPT API and integrate it into a chatbot application
+follow these steps:
 - Create an account and obtain an API key from the OpenAI website.
 - Choose a programming language and framework to build your chatbot application. Some popular options include Python and Node.js.
 - Use a package or library that can interact with the OpenAI GPT API. OpenAI provides SDKs and client libraries for various programming languages, such as the openai Python package or the @openai/api Node.js package.
