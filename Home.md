@@ -224,5 +224,17 @@ exports.handler = skillBuilder
 ```
 This code defines a skill that interprets an "MoveRobotIntent" intent and sends a control signal to the robot arm through the AWS IoT platform. The direction and speed parameters are extracted from the voice command and included in the payload of the MQTT message. The robot arm would have an MQTT client that listens to the "robot/arm/control" topic and reacts accordingly.
 
+## voice command software options that can be used to control a simple robot arm. 
+Some examples include:
 
+Amazon Alexa Voice Service - Alexa is a cloud-based voice service that can be integrated with a variety of devices, including robot arms. Using a combination of Alexa Skills Kit (ASK), AWS Lambda, and a microcontroller, you can create custom voice commands to control the robot arm.
 
+Google Assistant - Similar to Alexa, Google Assistant is a voice-activated personal assistant that can be integrated with a variety of devices. You can create custom voice commands to control a robot arm using Actions on Google, Dialogflow, and a microcontroller.
+
+Apple Siri Shortcuts - Siri Shortcuts is a feature in Apple's iOS that allows users to create custom voice commands to trigger a sequence of actions on their device or connected devices. You can use Siri Shortcuts to control a robot arm by setting up a sequence of commands that are sent to the microcontroller.
+
+Snips.ai - Snips.ai is an open-source voice recognition software that can be installed on a Raspberry Pi or other microcontroller. You can use Snips.ai to create custom voice commands that are processed locally on the device, without sending data to the cloud.
+
+These are just a few examples of voice command software options that can be used to control a robot arm. The specific software you choose will depend on your preferences, technical expertise, and the capabilities of your robot arm and microcontroller.
+
+## 
