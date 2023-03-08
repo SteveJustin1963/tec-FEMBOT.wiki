@@ -248,4 +248,16 @@ Siri Shortcuts can be created using the Shortcuts app, which is available for fr
 
 In addition to creating custom voice commands, Siri Shortcuts can also be triggered by location, time of day, or other events, making it a powerful tool for automating tasks and simplifying workflows.
 
+## Alexa Skills Kit (ASK) 
+is a collection of APIs, tools, and documentation that allows developers to create custom voice skills for Amazon Alexa. With ASK, developers can build skills that enable Alexa to interact with a variety of services and devices, including robot arms, smart home devices, and web services.
+
+ASK provides a set of pre-built intents and custom slots that can be used to define the voice commands and responses for a skill. Developers can also define their own custom intents and slots to create more complex interactions.
+
+ASK supports a variety of programming languages, including Node.js, Java, Python, and C#. Developers can use the Alexa Skills Kit SDKs to build and test their skills locally, or they can use the Alexa developer console to create and manage their skills in the cloud.
+
+In addition to creating custom voice skills, ASK also provides tools for testing, certification, and publishing skills to the Alexa Skills Store. Developers can use the Alexa developer console to test their skills using voice or text input, and they can submit their skills for certification and publication once they are ready.
+
+Overall, the Alexa Skills Kit provides a powerful set of tools and APIs for building custom voice skills for Amazon Alexa, including skills that can control a robot arm or interact with other devices and services.
+
+
 ## 
