@@ -237,4 +237,15 @@ Snips.ai - Snips.ai is an open-source voice recognition software that can be ins
 
 These are just a few examples of voice command software options that can be used to control a robot arm. The specific software you choose will depend on your preferences, technical expertise, and the capabilities of your robot arm and microcontroller.
 
+## Apple Siri Shortcuts 
+is a feature in iOS that allows users to create custom voice commands to trigger a sequence of actions on their device or connected devices. Siri Shortcuts was introduced in iOS 12 and allows users to automate tasks and workflows by chaining together multiple actions and triggering them with a single voice command.
+
+Siri Shortcuts can be used to control a variety of devices, including robot arms, by setting up a sequence of commands that are sent to the microcontroller. To create a Siri Shortcut, you'll need to define a trigger phrase, a sequence of actions to be performed, and any parameters that need to be passed to those actions.
+
+For example, you could create a Siri Shortcut that allows you to control a robot arm with voice commands. The trigger phrase might be "Move the arm to position X," and the sequence of actions would include sending commands to the microcontroller to move the arm to the desired position.
+
+Siri Shortcuts can be created using the Shortcuts app, which is available for free on the App Store. The Shortcuts app provides a visual interface for creating and managing shortcuts, and it includes a library of pre-built actions that can be used to interact with a variety of apps and devices.
+
+In addition to creating custom voice commands, Siri Shortcuts can also be triggered by location, time of day, or other events, making it a powerful tool for automating tasks and simplifying workflows.
+
 ## 
