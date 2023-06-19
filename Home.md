@@ -1,6 +1,27 @@
 Welcome to the tec-FEMBOT wiki!
 
-## OpenAI GPT API and integrate it into a chatbot application
+
+
+## Six of Nine - 6of9
+![](https://github.com/SteveJustin1963/tec-FEMBOT/blob/master/pics/pic1.jpg)
+
+In the animated science fiction series "Tripping the Rift," 6 of 9 takes on the role of a female android and serves as the skilled ship's engineer. With her exceptional intellect and rapid analytical abilities, she proves to be an invaluable member of the crew. Possessing vast knowledge in engineering and technology, she effortlessly repairs and enhances the ship's intricate systems whenever necessary. Moreover, her expertise extends to scientific disciplines like physics and astronomy, playing a vital role in ensuring the crew's survival during perilous situations.
+
+However, it is crucial to acknowledge that 6 of 9 is a parody character inspired by Seven of Nine from Star Trek: Voyager. The show often portrays her in revealing attire and occasionally exploits her sexuality for manipulative purposes. In an episode titled "You Wanna Put That Where?" from the first season, 6 of 9 finds herself at a bar, captivating the attention of a group of aliens who seek to create cyborg replicas of her. These aliens employ a scanning device to generate a 3D model of her physique, ultimately enabling the production of these replicas.
+
+It is a common misconception that Gina Gershon, an American actress, was the model for the character 6 of 9 in "Tripping the Rift." However, this is not accurate. The character 6 of 9 is a computer-generated image, which means that she was created using 3D modeling software and not based on any particular real-life model or actress. The character was voiced by actress Jenny McCarthy, who provided the character's voice and personality throughout the series.
+While Gershon did appear in the series as the voice of a different character, the show's creators have stated that she was not involved in the creation of 6 of 9's character design or modeling. Therefore, there is no connection between Gina Gershon and the creation of the character 6 of 9 in "Tripping the Rift."
+
+## Seven of Nine - 7of9
+Not a female android but is part of this model; Seven of Nine is a character from the science fiction television series Star Trek: Voyager. She is a former Borg drone who was assimilated into the Borg Collective as a child, and was later rescued and de-assimilated by the crew of the USS Voyager. As a Borg, Seven of Nine was enhanced with cybernetic implants and had a vast knowledge of technology and the universe. She initially struggled to adapt to her new life on Voyager and regain her humanity, but eventually became a valuable member of the crew. Throughout the series, Seven of Nine's character development focused on her efforts to regain her individuality and come to terms with her traumatic experiences as a Borg. She also served as a love interest for the character Chakotay, and had a complex relationship with the ship's captain, Kathryn Janeway. Seven of Nine's character is often remembered for her striking appearance, which included a form-fitting catsuit and striking blonde hair. She was played by actress Jeri Ryan, who received critical acclaim for her portrayal of the character.
+
+![image](https://github.com/SteveJustin1963/tec-FEMBOT/assets/58069246/7bdde6aa-8150-4d83-b293-7fe620645a38)
+
+
+
+
+## gpt into chatbot
+OpenAI GPT API and integrate it into a chatbot application
 follow these steps:
 - Create an account and obtain an API key from the OpenAI website.
 - Choose a programming language and framework to build your chatbot application. Some popular options include Python and Node.js.
@@ -28,7 +49,8 @@ This code defines a function generate_text that sends a prompt to the OpenAI GPT
 
 Once you have the generated text, you can incorporate it into your chatbot application's response to the user. You can also add additional prompts or context based on the user's input, and use the GPT API to generate more natural and engaging conversation.
 
-## code Alexa to control an Arduino, later the tec-1
+## Alexa to control an Arduino, 
+- later the tec-1
 - Set up the Arduino board with a Wi-Fi module or shield to enable communication with Alexa. You can use a module like ESP8266 or a shield like the Wi-Fi Shield 101.
 - Create an Alexa Skill using the Amazon Developer Console. This skill will define the voice commands that the user can say to Alexa to control the Arduino.
 - Define the intents and slots for your Alexa Skill. Intents are the actions that Alexa can perform, and slots are the parameters that the user can provide to those actions. For example, you could define an intent called "TurnOnLed" with a slot for the color of the LED.
@@ -85,7 +107,7 @@ exports.handler = skillBuilder
 ```
 This code defines an Alexa Skill that handles the "TurnOnLed" intent with a slot for the LED color. When the user says a voice command like "Alexa, turn on the red LED", the Lambda function sends a POST request to the Arduino board with a JSON command containing the LED color. The Arduino board then receives the command and turns on the appropriate LED.
 
-## program Alexa to respond to what it can see through a camera. 
+## Alexa camera response 
 
 Alexa devices with a screen, such as the Echo Show or Echo Spot, have built-in cameras that can be used to recognize objects or people, display images or videos, and perform other visual tasks.
 
@@ -173,7 +195,7 @@ exports.handler = skillBuilder
 This code defines a skill that starts a live camera feed on an Alexa device when launched
 
 
-## Alexa to control a robot arm. 
+## Alexa robot arm 
 Here are the general steps to follow:
 - Choose a robot arm that can be controlled through a programming interface or protocol, such as ROS (Robot Operating System), Modbus, or TCP/IP. Make sure the robot arm has the necessary sensors and actuators to perform the desired tasks.
 - Write code that translates Alexa voice commands into control signals for the robot arm. You can use a cloud-based service like AWS Lambda or Azure Functions to host the code and integrate it with Alexa using the Alexa Skills Kit (ASK). The code should include the logic to interpret the voice commands, determine the appropriate action to take, and send the control signals to the robot arm.
@@ -224,7 +246,7 @@ exports.handler = skillBuilder
 ```
 This code defines a skill that interprets an "MoveRobotIntent" intent and sends a control signal to the robot arm through the AWS IoT platform. The direction and speed parameters are extracted from the voice command and included in the payload of the MQTT message. The robot arm would have an MQTT client that listens to the "robot/arm/control" topic and reacts accordingly.
 
-## voice command software options that can be used to control a simple robot arm. 
+## voice command control simple robot arm. 
 Some examples include:
 
 Amazon Alexa Voice Service - Alexa is a cloud-based voice service that can be integrated with a variety of devices, including robot arms. Using a combination of Alexa Skills Kit (ASK), AWS Lambda, and a microcontroller, you can create custom voice commands to control the robot arm.
