@@ -44,7 +44,8 @@ Here are the general steps to follow:
 - Write code that responds to user input based on the visual information displayed on the screen. For example, you could prompt the user to interact with specific objects or people in the scene, or provide feedback based on their actions.
 
 Here's an example code snippet that uses the Alexa Camera API and APL to display a live camera feed on an Alexa device: This code defines a skill that starts a live camera feed on an Alexa device when launched.
-`camera.js
+
+`camera.js`
 
 
 ## Alexa robot arm 
@@ -56,6 +57,7 @@ Here are the general steps to follow:
 - Once the integration is working correctly, you can use the Alexa app or a compatible device to control the robot arm through voice commands. For example, you could say "Alexa, move the robot arm to the left" or "Alexa, pick up the object on the table."
 
 Here's an example code snippet that uses the AWS IoT platform to control a robot arm through Alexa:
+
 `arm.js`
 
 This code defines a skill that interprets an "MoveRobotIntent" intent and sends a control signal to the robot arm through the AWS IoT platform. The direction and speed parameters are extracted from the voice command and included in the payload of the MQTT message. The robot arm would have an MQTT client that listens to the "robot/arm/control" topic and reacts accordingly.
