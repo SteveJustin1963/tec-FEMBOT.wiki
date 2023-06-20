@@ -1,7 +1,4 @@
-Welcome to the tec-FEMBOT wiki!
-
  
-
 
 
 ## gpt into chatbot
@@ -13,8 +10,8 @@ follow these steps:
 - Set up your chatbot application to send requests to the OpenAI GPT API using your API key. You can specify the prompt or context for the API to generate text, and receive the response as a JSON object.
 - Process the response from the API and incorporate it into your chatbot application's conversation flow. You may need to implement logic for handling errors or unexpected responses from the API.
 
-Here's some sample Python code that uses the openai package to generate text from the GPT API:
-`text-gpt`
+## Python text from GPT API:
+`text-gpt.py`
 
 This code defines a function generate_text that sends a prompt to the OpenAI GPT API using the davinci engine, and returns the generated text. You can customize the parameters of the API request, such as the max_tokens and temperature, to control the length and creativity of the generated text.
 
@@ -29,53 +26,8 @@ Once you have the generated text, you can incorporate it into your chatbot appli
 - Write the Arduino code that receives the commands from the Lambda function and performs the desired actions. For example, if the user said "Alexa, turn on the red LED", the Arduino code would receive a command to turn on the red LED and then use the appropriate pin to do so.
 
 Here's some example code for the AWS Lambda function:
-```
-const Alexa = require('ask-sdk-core');
-const AWS = require('aws-sdk');
-const arduinoEndpoint = 'http://<your-arduino-ip>/led';
+`aws.js`
 
-const TurnOnLedHandler = {
-  canHandle(handlerInput) {
-    return handlerInput.requestEnvelope.request.type === 'IntentRequest'
-      && handlerInput.requestEnvelope.request.intent.name === 'TurnOnLed';
-  },
-  handle(handlerInput) {
-    const color = handlerInput.requestEnvelope.request.intent.slots.color.value;
-    const command = { led: color };
-    const jsonCommand = JSON.stringify(command);
-    
-    const options = {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: jsonCommand
-    };
-    
-    return fetch(arduinoEndpoint, options)
-      .then(response => response.json())
-      .then(data => {
-        const speechText = `Ok, turning on the ${color} LED.`;
-        return handlerInput.responseBuilder
-          .speak(speechText)
-          .getResponse();
-      })
-      .catch(error => {
-        console.error(error);
-        const speechText = 'Sorry, there was an error while communicating with the Arduino.';
-        return handlerInput.responseBuilder
-          .speak(speechText)
-          .getResponse();
-      });
-  },
-};
-
-const skillBuilder = Alexa.SkillBuilders.custom();
-
-exports.handler = skillBuilder
-  .addRequestHandlers(
-    TurnOnLedHandler
-  )
-  .lambda();
-```
 This code defines an Alexa Skill that handles the "TurnOnLed" intent with a slot for the LED color. When the user says a voice command like "Alexa, turn on the red LED", the Lambda function sends a POST request to the Arduino board with a JSON command containing the LED color. The Arduino board then receives the command and turns on the appropriate LED.
 
 ## Alexa camera response 
@@ -91,79 +43,8 @@ Here are the general steps to follow:
 - Display the results of the analysis on the screen of the Alexa device using APL. You can use APL templates to create custom layouts and components that display images, text, or other visual elements based on the analysis.
 - Write code that responds to user input based on the visual information displayed on the screen. For example, you could prompt the user to interact with specific objects or people in the scene, or provide feedback based on their actions.
 
-Here's an example code snippet that uses the Alexa Camera API and APL to display a live camera feed on an Alexa device:
-```
-const Alexa = require('ask-sdk-core');
-const VideoApp = require('ask-sdk-videoapp');
-const Camera = require('ask-sdk-camera');
-const APL = require('ask-sdk-apl');
-
-const StartCameraHandler = {
-  canHandle(handlerInput) {
-    return handlerInput.requestEnvelope.request.type === 'LaunchRequest';
-  },
-  handle(handlerInput) {
-    const token = VideoApp.generateToken();
-    const url = Camera.getCameraStreamUrl(handlerInput.requestEnvelope.context.System.apiEndpoint, token);
-    const backgroundImage = 'https://example.com/background.png';
-
-    const aplDirective = APL.renderDocumentDirective({
-      token: 'my-apl-token',
-      document: {
-        type: 'APL',
-        version: '1.4',
-        mainTemplate: {
-          item: {
-            type: 'Container',
-            width: '100vw',
-            height: '100vh',
-            backgroundImage: {
-              sources: [{
-                url: backgroundImage,
-                size: '100vw 100vh',
-                position: '50% 50%',
-                alignment: 'center'
-              }]
-            },
-            items: [{
-              type: 'Video',
-              source: url,
-              scale: 'best-fill',
-              autoplay: true,
-              audioTrack: 'background',
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100vw',
-              height: '100vh'
-            }]
-          }
-        }
-      },
-      datasources: {}
-    });
-
-    return handlerInput.responseBuilder
-      .addDirective(aplDirective)
-      .getResponse();
-  }
-};
-
-const skillBuilder = Alexa.SkillBuilders.custom();
-
-exports.handler = skillBuilder
-  .addRequestHandlers(
-    StartCameraHandler
-  )
-  .addDirectiveHandlers(
-    VideoApp.DirectiveHandler,
-    Camera.DirectiveHandler,
-    APL.DirectiveHandler
-  )
-  .lambda();
-```
-
-This code defines a skill that starts a live camera feed on an Alexa device when launched
+Here's an example code snippet that uses the Alexa Camera API and APL to display a live camera feed on an Alexa device: This code defines a skill that starts a live camera feed on an Alexa device when launched.
+`camera.js
 
 
 ## Alexa robot arm 
@@ -175,46 +56,8 @@ Here are the general steps to follow:
 - Once the integration is working correctly, you can use the Alexa app or a compatible device to control the robot arm through voice commands. For example, you could say "Alexa, move the robot arm to the left" or "Alexa, pick up the object on the table."
 
 Here's an example code snippet that uses the AWS IoT platform to control a robot arm through Alexa:
-```
-const AWS = require('aws-sdk');
-const iotData = new AWS.IotData({ endpoint: 'YOUR_IOT_ENDPOINT' });
+`arm.js`
 
-const MoveRobotHandler = {
-  canHandle(handlerInput) {
-    return handlerInput.requestEnvelope.request.type === 'IntentRequest'
-      && handlerInput.requestEnvelope.request.intent.name === 'MoveRobotIntent';
-  },
-  async handle(handlerInput) {
-    const direction = handlerInput.requestEnvelope.request.intent.slots.direction.value;
-    const speed = handlerInput.requestEnvelope.request.intent.slots.speed.value;
-
-    const payload = {
-      direction,
-      speed
-    };
-
-    const params = {
-      topic: 'robot/arm/control',
-      payload: JSON.stringify(payload),
-      qos: 0
-    };
-
-    await iotData.publish(params).promise();
-
-    return handlerInput.responseBuilder
-      .speak(`Moving the robot arm to the ${direction} at speed ${speed}.`)
-      .getResponse();
-  }
-};
-
-const skillBuilder = Alexa.SkillBuilders.custom();
-
-exports.handler = skillBuilder
-  .addRequestHandlers(
-    MoveRobotHandler
-  )
-  .lambda();
-```
 This code defines a skill that interprets an "MoveRobotIntent" intent and sends a control signal to the robot arm through the AWS IoT platform. The direction and speed parameters are extracted from the voice command and included in the payload of the MQTT message. The robot arm would have an MQTT client that listens to the "robot/arm/control" topic and reacts accordingly.
 
 ## voice command control simple robot arm. 
