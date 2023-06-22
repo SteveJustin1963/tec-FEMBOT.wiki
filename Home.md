@@ -101,4 +101,5 @@ Overall, the Alexa Skills Kit provides a powerful set of tools and APIs for buil
 
 ## Ref 
 - [https://en.wikipedia.org/wiki/Sex_robot](https://en.wikipedia.org/wiki/Gynoid)https://en.wikipedia.org/wiki/Gynoid
-- 
+- https://www.smooth-on.com/product-line/ecoflex/
+
