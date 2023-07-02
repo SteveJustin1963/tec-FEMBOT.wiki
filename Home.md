@@ -322,8 +322,6 @@ Data Processing on Peripheral MCUs:
 Example Model Software for Peripheral MCUs (C code):
 
 ```
-c
-
 // Pseudo-code example for data processing on peripheral MCU
 void processSensorData() {
   // Read sensor data
@@ -335,8 +333,9 @@ void processSensorData() {
   // Transmit preprocessed data to master CPU
   transmitDataToMaster(preprocessedData);
 }
+```
+
 Neural Network Training on Master CPU and GPU: Implement neural network models and training algorithms on the master CPU and utilize the GPU for accelerated computations. Libraries like TensorFlow or PyTorch can facilitate neural network training.
-``
 
 Example Model Software for Master CPU (Python code):
 
